@@ -20,6 +20,7 @@ def clean_orders(df):
     df.loc[df["quantity"].isna(),"reason"] = "missing quantity"
     df.loc[df["quantity"] <= 0, "reason"] = "quantity not positive"
     df.loc[~df["city"].isin(CITIES), "reason"] = "unknown city"
+    df.loc[df["order_date"].isna(), "reason"] = "bad date"
     df.loc[df.duplicated("order_id"), "reason"] = "duplicated order_id"
     df.loc[df["unit_price"].isna(), "reason"] = "missing unit_price"
     df.loc[df["unit_price"] <= 0, "reason"] = "unit_price not positive"
